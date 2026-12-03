@@ -14,17 +14,17 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class Day1Controller {
 
-    private final Day1Service day1Service;
+    private final Day1Service service;
 
     @PostMapping(value = "/part1", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<String> handleDay1ChallengePart1(@RequestParam("input") MultipartFile multipartFile) {
-        String response = day1Service.solveDay1ChallengePart1(multipartFile);
+    public ResponseEntity<String> handleChallengePart1(@RequestParam("input") MultipartFile multipartFile) {
+        String response = service.solveChallengePart1(multipartFile);
         return ResponseEntity.ok(response);
     }
 
     @PostMapping(value = "/part2", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<String> handleDay1ChallengePart2(@RequestParam("input") MultipartFile multipartFile) {
-        String response = day1Service.solveDay1ChallengePart2(multipartFile);
+    public ResponseEntity<String> handleChallengePart2(@RequestParam("input") MultipartFile multipartFile) {
+        String response = service.solveChallengePart2(multipartFile);
         return ResponseEntity.ok(response);
     }
 }

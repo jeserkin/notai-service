@@ -13,7 +13,7 @@ import java.util.*;
 @Service
 public class Day1Service {
 
-    public String solveDay1ChallengePart1(MultipartFile multipartFile) {
+    public String solveChallengePart1(MultipartFile multipartFile) {
         List<Map.Entry<Integer, Integer>> frequencyMapAsList = getFrequencyMapAsList(multipartFile);
         frequencyMapAsList.sort(Collections.reverseOrder(Map.Entry.comparingByValue()));
 
@@ -21,7 +21,7 @@ public class Day1Service {
         return String.format("Answer: %d", top3.stream().map(Map.Entry::getKey).reduce(1, (a, b) -> a * b));
     }
 
-    public String solveDay1ChallengePart2(MultipartFile multipartFile) {
+    public String solveChallengePart2(MultipartFile multipartFile) {
         List<Map.Entry<Integer, Integer>> frequencyMapAsList = getFrequencyMapAsList(multipartFile);
         frequencyMapAsList.sort(Map.Entry.comparingByValue());
 
